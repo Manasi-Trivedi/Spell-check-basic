@@ -1,0 +1,31 @@
+!pip install nltk
+
+import nltk
+nltk.download('punkt_tab')
+
+from nltk.tokenize import word_tokenize, sent_tokenize
+
+import Levenshtein
+
+
+with open('words.txt', 'r') as f:
+  words = [w.strip().lower() for w in f if w.strip()]
+
+def closest_word(word):
+  return min(words, key=lambda w: Levenshtein.distance(word, w))
+        
+sen=input("Enter a sentence: ")
+tokens=word_tokenize(sen.lower())
+
+correct_sen=[]
+
+for token in tokens:
+    if token in words:
+        correct_sen.append(token)
+    else:
+        closest = closest_word(token)
+        correct_sen.append(closest)
+        print(f"  - {token} → {closest}")
+
+print("\nCorrected sentence:")
+print(" ".join(correct_sen))
